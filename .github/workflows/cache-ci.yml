@@ -1,0 +1,26 @@
+name: CI with Cache
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Cache dependencies
+      - name: Prime cache cache-d0aa8ce
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+          key: cache-d0aa8ce
+
+      - name: Display cache status
+        run: echo "Cache hit: ${{ steps.cache.outputs.cache-hit }}"
